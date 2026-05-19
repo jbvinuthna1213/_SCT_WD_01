@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Tech Startup Landing Page</title>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+section{
+padding:100px 8%;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+/* NAVBAR */
+
+header{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+transition:0.4s;
+}
+
+header.scrolled{
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+background:linear-gradient(45deg,#38bdf8,#8b5cf6,#ec4899);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+position:relative;
+}
+
+nav a::after{
+content:'';
+width:0%;
+height:2px;
+background:#38bdf8;
+position:absolute;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.7),
+rgba(0,0,0,0.8)),
+url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop')
+center/cover no-repeat;
+
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+overflow:hidden;
+}
+
+/* MONITOR STYLE BOX */
+
+.monitor-box{
+width:100%;
+max-width:1200px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.2);
+backdrop-filter:blur(20px);
+border-radius:40px;
+padding:40px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:40px;
+box-shadow:0 0 50px rgba(0,0,0,0.5);
+}
+
+/* LEFT SIDE */
+
+.hero-content{
+flex:1;
+}
+
+.hero-content h1{
+font-size:65px;
+line-height:1.2;
+margin-bottom:25px;
+text-shadow:0 0 40px rgba(56,189,248,0.8);
+}
+
+.hero-content span{
+color:#38bdf8;
+}
+
+.typing{
+font-size:28px;
+color:#c084fc;
+margin-bottom:25px;
+font-weight:600;
+}
+
+.hero-content p{
+font-size:18px;
+line-height:1.8;
+color:#dbeafe;
+margin-bottom:30px;
+}
+
+/* RIGHT SIDE IMAGE */
+
+.hero-image{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero-image img{
+width:100%;
+max-width:500px;
+border-radius:30px;
+box-shadow:0 0 40px rgba(56,189,248,0.4);
+transform:rotate(-2deg);
+transition:0.5s;
+}
+
+.hero-image img:hover{
+transform:rotate(0deg) scale(1.03);
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+padding:14px 30px;
+border-radius:50px;
+text-decoration:none;
+color:white;
+font-weight:600;
+background:linear-gradient(45deg,#06b6d4,#8b5cf6,#ec4899);
+box-shadow:0 0 25px rgba(139,92,246,0.5);
+transition:0.5s;
+border:none;
+cursor:pointer;
+margin:10px 10px 0 0;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 0 45px rgba(236,72,153,0.7);
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.glass-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.2);
+backdrop-filter:blur(20px);
+border-radius:30px;
+padding:25px;
+transition:0.5s;
+text-align:center;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.glass-card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 40px rgba(56,189,248,0.4);
+}
+
+.card-img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.glass-card i{
+font-size:50px;
+margin-bottom:20px;
+color:#38bdf8;
+}
+
+.glass-card h3{
+margin-bottom:15px;
+font-size:24px;
+}
+
+.glass-card p{
+color:#d1d5db;
+line-height:1.7;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+font-size:45px;
+margin-bottom:60px;
+color:#38bdf8;
+}
+
+/* ABOUT */
+
+.about-box{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+gap:40px;
+}
+
+.about-box img{
+width:400px;
+border-radius:30px;
+box-shadow:0 0 40px rgba(56,189,248,0.4);
+}
+
+.about-text p{
+line-height:1.9;
+color:#d1d5db;
+font-size:18px;
+}
+
+/* TESTIMONIAL */
+
+.testimonial img{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:auto;
+margin-bottom:20px;
+border:3px solid #38bdf8;
+}
+
+/* CONTACT */
+
+.contact form{
+max-width:650px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.contact input,
+.contact textarea{
+padding:16px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,0.1);
+color:white;
+font-size:16px;
+}
+
+.contact textarea{
+resize:none;
+}
+
+/* FOOTER */
+
+footer{
+background:#020617;
+text-align:center;
+padding:30px;
+color:#94a3b8;
+}
+
+/* SCROLL */
+
+.hidden{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* TABLET VIEW */
+
+@media(max-width:900px){
+
+header{
+padding:15px 5%;
+}
+
+nav{
+display:none;
+}
+
+.hero{
+padding-top:100px;
+}
+
+.monitor-box{
+flex-direction:column;
+padding:25px;
+border-radius:30px;
+}
+
+.hero-content{
+text-align:center;
+}
+
+.hero-content h1{
+font-size:40px;
+}
+
+.typing{
+font-size:22px;
+}
+
+.hero-content p{
+font-size:16px;
+}
+
+.hero-image img{
+max-width:100%;
+border-radius:25px;
+}
+
+.about-box{
+flex-direction:column;
+text-align:center;
+}
+
+.about-box img{
+width:100%;
+}
+
+.section-title{
+font-size:35px;
+}
+
+section{
+padding:80px 5%;
+}
+
+}
+
+/* MOBILE APP STYLE */
+
+@media(max-width:768px){
+
+body{
+background:#000814;
+padding:15px;
+}
+
+section{
+padding:60px 5%;
+margin-bottom:25px;
+border-radius:30px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+}
+
+.hero{
+min-height:auto;
+padding:120px 20px 80px;
+border-radius:35px;
+overflow:hidden;
+}
+
+.monitor-box{
+flex-direction:column;
+padding:20px;
+border-radius:30px;
+}
+
+.hero-content{
+text-align:center;
+}
+
+.hero-content h1{
+font-size:38px;
+line-height:1.3;
+}
+
+.hero-content p{
+font-size:16px;
+}
+
+.typing{
+font-size:20px;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.glass-card{
+border-radius:25px;
+padding:20px;
+}
+
+.card-img{
+height:180px;
+border-radius:20px;
+}
+
+.about-box{
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.about-box img{
+width:100%;
+border-radius:25px;
+}
+
+.section-title{
+font-size:32px;
+}
+
+header{
+padding:15px 5%;
+border-radius:0 0 20px 20px;
+}
+
+nav{
+display:none;
+}
+
+.btn{
+width:100%;
+text-align:center;
+margin-top:12px;
+}
+
+.hero-image img{
+max-width:100%;
+border-radius:25px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header id="navbar">
+
+<div class="logo">
+JB Vinuthna AI
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#features">Features</a>
+<a href="#testimonials">Testimonials</a>
+<a href="#contact">Contact</a>
+
+<a href="#" class="btn">Login</a>
+<a href="#" class="btn">Signup</a>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="monitor-box hidden">
+
+<div class="hero-content">
+
+<h1>
+Explore The Future <br>
+With <span>AI Technology</span>
+</h1>
+
+<div class="typing"></div>
+
+<p>
+Welcome to my futuristic AI Tech Startup
+Landing Page designed by Jangam Bakka Vinuthna
+using HTML CSS and JavaScript.
+</p>
+
+<a href="#" class="btn">
+Get Started
+</a>
+
+<a href="#" class="btn">
+Learn More
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="section-title hidden">
+Services
+</h2>
+
+<div class="cards">
+
+<div class="glass-card hidden">
+
+<img class="card-img"
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Web Development</h3>
+
+<p>
+Creating modern responsive websites with
+interactive user interfaces.
+</p>
+
+</div>
+
+<div class="glass-card hidden">
+
+<img class="card-img"
+src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop">
+
+<i class="fa-solid fa-robot"></i>
+
+<h3>AI Solutions</h3>
+
+<p>
+Building smart AI-based digital solutions
+for modern technology experiences.
+</p>
+
+</div>
+
+<div class="glass-card hidden">
+
+<img class="card-img"
+src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1200&auto=format&fit=crop">
+
+<i class="fa-solid fa-palette"></i>
+
+<h3>UI/UX Design</h3>
+
+<p>
+Designing clean modern interfaces with
+smooth and creative user experiences.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title hidden">
+About Me
+</h2>
+
+<div class="glass-card about-box hidden">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+<div class="about-text">
+
+<p>
+My name is Jangam Bakka Vinuthna and I am
+pursuing BTech in Computer Science Engineering.
+I enjoy creating futuristic responsive websites
+with modern UI animations and interactive experiences.
+I am passionate about frontend development,
+creative web design and learning new technologies.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+<h2 class="section-title hidden">
+Features
+</h2>
+
+<div class="cards">
+
+<div class="glass-card hidden">
+
+<img class="card-img"
+src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop">
+
+<h3>Responsive Design</h3>
+
+<p>
+Optimized for desktop tablet and mobile devices.
+</p>
+
+</div>
+
+<div class="glass-card hidden">
+
+<img class="card-img"
+src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop">
+
+<h3>Modern Animations</h3>
+
+<p>
+Smooth scrolling hover effects and typing animations.
+</p>
+
+</div>
+
+<div class="glass-card hidden">
+
+<img class="card-img"
+src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop">
+
+<h3>Glassmorphism UI</h3>
+
+<p>
+Elegant glass effect modern futuristic design system.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section id="testimonials">
+
+<h2 class="section-title hidden">
+Testimonials
+</h2>
+
+<div class="cards">
+
+<div class="glass-card testimonial hidden">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<h3>Internship Mentor</h3>
+
+<p>
+"Excellent futuristic landing page
+with creative modern UI design."
+</p>
+
+</div>
+
+<div class="glass-card testimonial hidden">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+<h3>Frontend Reviewer</h3>
+
+<p>
+"Outstanding responsive layout
+and smooth user experience."
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2 class="section-title hidden">
+Contact
+</h2>
+
+<form class="hidden">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button class="btn">
+Send Message
+</button>
+
+</form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 AI Tech Startup Landing Page |
+Designed by Jangam Bakka Vinuthna
+</p>
+
+</footer>
+
+<script>
+
+/* NAVBAR */
+
+window.addEventListener("scroll",function(){
+
+const navbar =
+document.getElementById("navbar");
+
+navbar.classList.toggle(
+"scrolled",
+window.scrollY > 50
+);
+
+});
+
+/* TYPING */
+
+const texts = [
+"Frontend Web Developer",
+"AI Tech Enthusiast",
+"Creative UI Designer",
+"Future Software Engineer"
+];
+
+let speed = 100;
+let textIndex = 0;
+let charIndex = 0;
+
+const typing =
+document.querySelector(".typing");
+
+function typeWriter(){
+
+if(charIndex < texts[textIndex].length){
+
+typing.innerHTML +=
+texts[textIndex].charAt(charIndex);
+
+charIndex++;
+
+setTimeout(typeWriter,speed);
+
+}
+
+else{
+
+setTimeout(eraseText,1000);
+
+}
+
+}
+
+function eraseText(){
+
+if(typing.innerHTML.length > 0){
+
+typing.innerHTML =
+typing.innerHTML.slice(0,-1);
+
+setTimeout(eraseText,50);
+
+}
+
+else{
+
+textIndex++;
+
+if(textIndex >= texts.length){
+
+textIndex = 0;
+
+}
+
+charIndex = 0;
+
+setTimeout(typeWriter,500);
+
+}
+
+}
+
+window.onload = typeWriter;
+
+/* SCROLL ANIMATION */
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach((entry)=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+const hiddenElements =
+document.querySelectorAll(".hidden");
+
+hiddenElements.forEach((el)=>
+observer.observe(el)
+);
+
+</script>
+
+</body>
+</html>
